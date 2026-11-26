@@ -1,0 +1,172 @@
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. The edition test compares cit:citedEdition with
+# cit:modeledEdition. Where they differ, no audited file imports that
+# ontology. Latest version is not an edition match and is not copied
+# into the modeled string.
+# This module does not import the spine IRI.
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath 3.1 citation records"@en ;
+    rdfs:comment "References of the recommendation of 21 March 2017. XDM and the datatype value module are the imports. The other rows are citation or alignment."@en .
+
+xpath31:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XML Path Language (XPath) 3.1, 21 March 2017"@en ;
+    rdfs:comment "The pinned recommendation. No corrigendum is in force for this pin."@en .
+
+xpath31:xdm31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Data Model 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Data Model 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "Same edition. The spine imports the owner IRI. Sequences, nodes, items, maps, arrays, and the untyped types stay in that ontology."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
+
+xpath31:schema11Datatypes a markup:ReferencedPublication ;
+    rdfs:label "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "Edition of the imported value module. The import is the values module. Datatype classes and atomic values are not redeclared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, 5 April 2012" .
+
+xpath31:schema10Datatypes a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    rdfs:comment "The recommendation also allows an implementation-defined choice of the 2004 datatype edition. That edition is not the imported 2012 value module."@en .
+
+xpath31:schema10Structures a markup:ReferencedPublication ;
+    rdfs:label "XML Schema Part 1: Structures Second Edition, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    rdfs:comment "Schema import may use this structures edition. No structures ontology is imported."@en .
+
+xpath31:schema11Structures a markup:ReferencedPublication ;
+    rdfs:label "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, 5 April 2012" ;
+    rdfs:comment "Schema import may use this structures edition. Which edition is imported is implementation-defined. Not imported here."@en .
+
+xpath31:xmlBase a markup:ReferencedPublication ;
+    rdfs:label "XML Base, undated latest version"@en ;
+    cit:citedEdition "XML Base, undated latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "E.1 cites the undated latest version. The modeled edition is the Second Edition of 28 January 2009. Latest version is not an edition match. The static base URI is a component of an abstract static context. The modeled quality inheres in exactly one document, element, or external entity, so that axiom is false of the static base URI. Not imported. The alignment module links the two."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+xpath31:xpath10 a markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XPath 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "E.2 names the 1999 recommendation. The XPath this recommendation incorporates is 3.1. The 1999 expression yields only a node-set, a boolean, a number, or a string, and the node-set forbids duplicates. Those axioms are false of an XPath 3.1 expression. Compatibility mode is a mode of a processor, not the 1999 language. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
+
+xpath31:xml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 or XML 1.1, edition implementation-defined"@en ;
+    cit:citedEdition "XML 1.0 no earlier than the Third Edition, edition implementation-defined, or XML 1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "E.1 leaves the XML edition implementation-defined and points at the undated latest version. That is not the Fifth Edition of 26 November 2008. An expression is not an element. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xpath31:namespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML, or Namespaces in XML 1.1"@en ;
+    cit:citedEdition "Namespaces in XML, or Namespaces in XML 1.1; the pair with XML 1.0 or XML 1.1 is implementation-defined" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "E.1 cites the undated Namespaces recommendation or Namespaces 1.1. That is not the Third Edition of 8 December 2009. A statically known namespace is not a subclass of a Namespaces class. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xpath31:namespaces11 a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.1, undated latest version"@en ;
+    cit:citedEdition "Namespaces in XML 1.1, undated latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns11#> ;
+    rdfs:comment "The 1.1 Namespaces recommendation is cited from an undated latest-version address. That is not the Second Edition of 16 August 2006. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns11#> cit:modeledEdition "Namespaces in XML 1.1 (Second Edition), 16 August 2006" .
+
+xpath31:xml11 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.1, undated latest version"@en ;
+    cit:citedEdition "XML 1.1, undated latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> ;
+    rdfs:comment "E.1 cites XML 1.1 from an undated latest-version address. That is not XML 1.1 (Second Edition), 16 August 2006. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+xpath31:infoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set (Second Edition), 4 February 2004"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "E.2 cites this edition. Construction of the data model is the XDM owner's mapping. This ontology does not import the infoset and does not subclass an information item."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xpath31:xmlId a markup:ReferencedPublication ;
+    rdfs:label "xml:id Version 1.0, undated latest version"@en ;
+    cit:citedEdition "xml:id Version 1.0, undated latest version" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlid#> ;
+    rdfs:comment "E.1 cites the undated latest version. That is not the recommendation of 9 September 2005. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlid#> cit:modeledEdition "xml:id Version 1.0, 9 September 2005" .
+
+xpath31:functions31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Functions and Operators 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Functions and Operators 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. Calls are classes here. Function bodies, constructor functions, and operator mappings stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#."@en .
+
+xpath31:serialization31 a markup:ReferencedPublication ;
+    rdfs:label "XSLT and XQuery Serialization 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XSLT and XQuery Serialization 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. Serialization parameters stay with https://hiltonroscoe.com/ns/gufo/serialization#. This recommendation's processing model does not define them."@en .
+
+xpath31:formalSemantics a markup:ReferencedPublication ;
+    rdfs:label "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XQuery 1.0 and XPath 2.0 Formal Semantics (Second Edition), 14 December 2010" ;
+    rdfs:comment "Not axiomatized. The inference rules are not OWL axioms of this language."@en .
+
+xpath31:xpath20 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010"@en ;
+    cit:citedEdition "XML Path Language (XPath) 2.0 (Second Edition), 14 December 2010" ;
+    rdfs:comment "An earlier edition named in the non-normative references. Not this recommendation."@en .
+
+xpath31:xpath30 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 3.0, 8 April 2014"@en ;
+    cit:citedEdition "XML Path Language (XPath) 3.0, 8 April 2014" ;
+    rdfs:comment "An earlier edition named in the non-normative references. Not this recommendation."@en .
+
+xpath31:xquery31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery 3.1, 21 March 2017" ;
+    rdfs:comment "XPath 3.1 is a subset of that language. The query is not a class of this ontology."@en .
+
+xpath31:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119, March 1997"@en ;
+    cit:citedEdition "RFC 2119, March 1997" .
+
+xpath31:rfc3986 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986, January 2005"@en ;
+    cit:citedEdition "RFC 3986, January 2005" ;
+    rdfs:comment "Cited for URI syntax. The static base URI carries an anyURI literal. No second URI class is declared."@en .
+
+xpath31:rfc3987 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987, January 2005"@en ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    rdfs:comment "Cited for IRI syntax. No second IRI class is declared."@en .
+
+xpath31:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646:2003, as amended"@en ;
+    cit:citedEdition "ISO/IEC 10646:2003, as amended, latest version" ;
+    rdfs:comment "No local text. Character-code charts are not axiomatized."@en .
+
+xpath31:unicode a markup:ReferencedPublication ;
+    rdfs:label "The Unicode Standard, version implementation-defined"@en ;
+    cit:citedEdition "The Unicode Standard, version implementation-defined" ;
+    rdfs:comment "The recommendation recommends a recent version and leaves the version implementation-defined. No character table is axiomatized."@en .

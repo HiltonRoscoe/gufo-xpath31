@@ -1,0 +1,293 @@
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#> .
+@prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/xpath31#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XPath 3.1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, XDM, and datatype values. An expression yields a sequence. A context item is an XDM item. Compatibility mode is a mode. The static base URI aligns with XML Base and is not that quality."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath31#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath31#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-imports-xdm> a cq:Question ;
+    cq:id "imports-xdm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath31#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-imports-values> a cq:Question ;
+    cq:id "imports-datatype-values" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xpath31#> owl:imports <https://hiltonroscoe.com/ns/gufo/xsddt#values> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-static-is-class> a cq:Question ;
+    cq:id "static-context-is-class" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { xpath31:StaticContext a owl:Class }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-dynamic-is-class> a cq:Question ;
+    cq:id "dynamic-context-is-class" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { xpath31:DynamicContext a owl:Class }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-result> a cq:Question ;
+    cq:id "expression-has-sequence-result" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xpath31:sampleEvaluation xpath31:hasResult xpath31:sampleSequence .
+              xpath31:sampleSequence a xdm:Sequence }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-context-item> a cq:Question ;
+    cq:id "context-item-is-xdm-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xpath31:sampleFocus xpath31:contextItem xpath31:sampleNode .
+              xpath31:sampleNode a xdm:Item , xdm:Node , xdm:ElementNode }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-atom> a cq:Question ;
+    cq:id "atomic-result-is-atomic-value" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#>
+        ASK { xpath31:sampleAtomization xpath31:hasAtomicResult xpath31:sampleAtom .
+              xpath31:sampleAtom a xsddt:AtomicValue }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-map> a cq:Question ;
+    cq:id "map-result-is-map" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xpath31:sampleMapEvaluation xpath31:hasResult xpath31:sampleMap .
+              xpath31:sampleMap a xdm:MapItem , xdm:FunctionItem }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-mode> a cq:Question ;
+    cq:id "compatibility-mode-inheres-in-processor" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xpath31:sampleMode a gufo:IntrinsicMode ;
+                gufo:inheresIn xpath31:sampleProcessor .
+              xpath31:sampleProcessor a gufo:FunctionalComplex }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-eval-event> a cq:Question ;
+    cq:id "evaluation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xpath31:sampleEvaluation a gufo:Event , xpath31:Evaluation }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-base-align> a cq:Question ;
+    cq:id "base-uri-aligns-with-xml-base" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xmlbase: <https://hiltonroscoe.com/ns/gufo/xmlbase#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xpath31:StaticBaseUri markup:alignsWith xmlbase:BaseUri }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-expr-align> a cq:Question ;
+    cq:id "expression-aligns-with-xpath10" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xpath31:Expression markup:alignsWith xpath:Expression }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-mode-align> a cq:Question ;
+    cq:id "compatibility-mode-aligns-with-xpath10" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xpath31:CompatibilityMode markup:alignsWith xpath:XPathLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-contexts-disjoint> a cq:Question ;
+    cq:id "dynamic-context-not-static-context" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xpath31:DynamicContext ;
+    cq:right xpath31:StaticContext .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-mode-disjoint-language> a cq:Question ;
+    cq:id "compatibility-mode-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xpath31:CompatibilityMode ;
+    cq:right xpath31:XPath31Language .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-primary-disjoint-path> a cq:Question ;
+    cq:id "primary-not-path" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xpath31:PrimaryExpression ;
+    cq:right xpath31:PathExpression .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-mode-not-xpath10> a cq:Question ;
+    cq:id "compatibility-mode-not-xpath10-language" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+        @prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath31#probe-mode> a owl:Ontology .
+        xpath31:CompatibilityMode rdfs:subClassOf xpath:XPathLanguage .
+        xpath:XPathLanguage owl:equivalentClass xpath31:XPath31Language .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-expr-not-element> a cq:Question ;
+    cq:id "expression-not-xml-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath31#probe-element> a owl:Ontology .
+        xpath31:Expression rdfs:subClassOf xml1:Element .
+        xml1:Element rdfs:subClassOf gufo:FunctionalComplex .
+        gufo:FunctionalComplex owl:disjointWith gufo:AbstractIndividual .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-path-not-xpath-element> a cq:Question ;
+    cq:id "path-not-xpath-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+        @prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath31#probe-xpath-element> a owl:Ontology .
+        xpath31:PathExpression rdfs:subClassOf xpath:ElementNode .
+        xpath:ElementNode rdfs:subClassOf gufo:FunctionalComplex .
+        gufo:FunctionalComplex owl:disjointWith gufo:AbstractIndividual .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-node-not-item> a cq:Question ;
+    cq:id "node-not-information-item" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath31#probe-infoset> a owl:Ontology .
+        xpath31:sampleNode a infoset:ElementInformationItem .
+        infoset:ElementInformationItem rdfs:subClassOf infoset:InformationItem .
+        xdm:ElementNode owl:disjointWith infoset:InformationItem .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#cq-sequence-not-nodeset> a cq:Question ;
+    cq:id "sequence-not-node-set" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+        @prefix xpath: <https://hiltonroscoe.com/ns/gufo/xpath10#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xpath31#probe-nodeset> a owl:Ontology .
+        xpath31:sampleSequence a xpath:NodeSet .
+        xpath:NodeSet rdfs:subClassOf [
+            a owl:Restriction ;
+            owl:onProperty xdm:hasMember ;
+            owl:allValuesFrom xdm:Node
+        ] .
+        xdm:Node owl:disjointWith xsddt:AtomicValue .
+        """ .

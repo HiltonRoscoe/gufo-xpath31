@@ -1,0 +1,904 @@
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Board IRI https://hiltonroscoe.com/ns/gufo/xpath31# , prefix xpath31.
+# Confirmed on the formalize-everything board before any class.
+#
+# False owner axioms, stated before the class axioms.
+# XDM is imported at the owner IRI. A sequence is xdm:Sequence.
+# A node is xdm:Node. An item is xdm:Item. A function item, a map, and
+# an array stay in that ontology. The untyped type and the untyped-atomic
+# type stay in that ontology. This module does not redeclare them.
+# The static context and the dynamic context were not classes there.
+# They are classes here.
+# A datatype is a gufo:Type. An atomic value is xsddt:AtomicValue.
+# This module does not redeclare datatype classes or value classes.
+# XML Base is not imported. The cited text is the undated latest version.
+# The modeled edition is XML Base (Second Edition), 28 January 2009.
+# That quality inheres in exactly one document, element, or external entity.
+# The static base URI is a component of an abstract static context, so
+# that inherence axiom is false of it.
+# XPath 1.0 is not imported. The XPath this recommendation incorporates
+# is 3.1, dated 21 March 2017. The 1999 language yields only a node-set,
+# a boolean, a number, or a string, and its node-set forbids duplicate
+# nodes. An expression here yields an XDM sequence. Compatibility mode
+# is an intrinsic mode of a processor, not a subclass of the 1999 language.
+# This module does not subclass an information item, an XML element, or
+# an XPath 1.0 element node.
+# XML 1.0 or XML 1.1, and either Namespaces edition, are implementation-defined
+# or an undated latest version. Neither ontology is imported.
+# Function bodies and operator tables stay with the function library.
+# Serialization parameters stay with serialization.
+# This module does not import the spine IRI. The gate copies these axioms
+# into the spine. No placeholder document class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#language> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO XPath 3.1 language"@en ;
+    rdfs:comment "Expressions, the static context, the dynamic context, compatibility mode, and evaluation. Sequences and nodes are the XDM classes. Datatypes and atomic values stay in the values module."@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+xpath31:XPath31Recommendation a owl:Class , gufo:SubKind ;
+    rdfs:subClassOf markup:Recommendation ;
+    rdfs:label "XPath 3.1 recommendation"@en ;
+    skos:definition "The W3C Recommendation that states XPath 3.1, dated 21 March 2017."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:SubKind. A recommendation is a normative publication. It is not the evaluation of an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:XPath31Language a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "XPath 3.1"@en ;
+    skos:definition "The formal language defined by the XPath 3.1 recommendation of 21 March 2017."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A different edition is a different language. This class is not the 1999 language."@en ;
+    owl:disjointWith xpath31:HostLanguage ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:HostLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "host language"@en ;
+    skos:definition "A formal language that embeds XPath 3.1 and supplies the static context and the dynamic context."@en ;
+    cov:clauseNumber "1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The host is not XPath 3.1."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Expression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "expression"@en ;
+    skos:definition "An XPath 3.1 expression. Its value is one sequence."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The value is an XDM sequence, which may contain nodes, atomic values, function items, maps, and arrays. This class is not an element and not a node-set."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:PrimaryExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "primary expression"@en ;
+    skos:definition "An expression that does not apply an operator outside its own token, including a literal, a variable reference, a function call, and a constructor."@en ;
+    cov:clauseNumber "3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A primary expression is not a path."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Literal a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "literal"@en ;
+    skos:definition "A primary expression whose value is a constant atomic value or a constant sequence of atomic values."@en ;
+    cov:clauseNumber "3.1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The atomic value is xsddt:AtomicValue. This class does not declare a datatype."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:UriLiteral a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Literal ;
+    rdfs:label "URI literal"@en ;
+    skos:definition "A literal that denotes a URI reference, including a braced URI literal."@en ;
+    cov:clauseNumber "2.4.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The characters are a literal. Resolution against a base URI is a separate event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:VariableReference a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "variable reference"@en ;
+    skos:definition "A primary expression that names an in-scope variable and yields the sequence bound to that variable."@en ;
+    cov:clauseNumber "3.1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The binding is a variable binding. The reference is not the binding."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ContextItemExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "context item expression"@en ;
+    skos:definition "The primary expression written as a dot. It yields the context item of the focus."@en ;
+    cov:clauseNumber "3.1.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The context item is an XDM item. A missing focus is a dynamic error."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:FunctionCall a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "static function call"@en ;
+    skos:definition "A primary expression that names a function and supplies an argument sequence."@en ;
+    cov:clauseNumber "3.1.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The callable body stays with the function library. This class is the call, not the function item."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:NamedFunctionReference a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "named function reference"@en ;
+    skos:definition "A primary expression that refers to a named function of a given arity and yields a function item."@en ;
+    cov:clauseNumber "3.1.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The function item is xdm:FunctionItem. The reference is not that item."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:InlineFunctionExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "inline function expression"@en ;
+    skos:definition "A primary expression that writes a function body and yields a function item."@en ;
+    cov:clauseNumber "3.1.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The body is an expression. The yielded item is xdm:FunctionItem."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:EnclosedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "enclosed expression"@en ;
+    skos:definition "An expression written in curly braces whose content expression is optional and defaults to the empty sequence."@en ;
+    cov:clauseNumber "3.1.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The braces are the enclosure. The content is an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:MapConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "map constructor"@en ;
+    skos:definition "A primary expression that builds a map from entries."@en ;
+    cov:clauseNumber "3.11.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The map is xdm:MapItem. This class is the constructor, not the map."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ArrayConstructor a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PrimaryExpression ;
+    rdfs:label "array constructor"@en ;
+    skos:definition "A primary expression that builds an array from members."@en ;
+    cov:clauseNumber "3.11.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The array is xdm:ArrayItem. This class is the constructor, not the array."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:PostfixExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "postfix expression"@en ;
+    skos:definition "An expression that applies a predicate or a dynamic call to a left-hand expression."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The left-hand expression is a separate individual."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:FilterExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PostfixExpression ;
+    rdfs:label "filter expression"@en ;
+    skos:definition "A postfix expression that keeps the items of a sequence for which a predicate holds."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The predicate is not the filtered sequence."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:DynamicFunctionCall a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PostfixExpression ;
+    rdfs:label "dynamic function call"@en ;
+    skos:definition "A postfix expression that calls the function item yielded by its left-hand expression."@en ;
+    cov:clauseNumber "3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The function item is xdm:FunctionItem."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:LookupExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:PostfixExpression ;
+    rdfs:label "lookup expression"@en ;
+    skos:definition "A postfix expression that looks up a key in a map or a position in an array."@en ;
+    cov:clauseNumber "3.11.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Unary lookup and postfix lookup are this class. The map and the array stay in XDM."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:PathExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "path expression"@en ;
+    skos:definition "An expression that walks from a left-hand sequence along a step."@en ;
+    cov:clauseNumber "3.3.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The step is not the path. The nodes it selects are XDM nodes."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Step a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "axis step"@en ;
+    skos:definition "An expression that applies one axis and one node test, then zero or more predicates."@en ;
+    cov:clauseNumber "3.3.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An axis step is not a primary expression and not the path that contains it."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Axis a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "axis"@en ;
+    skos:definition "One of the thirteen axes the recommendation defines for walking from a context node."@en ;
+    cov:clauseNumber "3.3.2.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A host may implement a subset. The subset is not a second class. The namespace axis is one of the thirteen."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:NodeTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "node test"@en ;
+    skos:definition "A test that a step applies to a node. It is a name test or a kind test."@en ;
+    cov:clauseNumber "3.3.2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The node is an XDM node. The test is not the node."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:NameTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:NodeTest ;
+    rdfs:label "name test"@en ;
+    skos:definition "A node test that matches a node by its expanded name or by a wildcard."@en ;
+    cov:clauseNumber "3.3.2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The expanded name is xdm:ExpandedQName."@en ;
+    owl:disjointWith xpath31:KindTest ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:KindTest a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:NodeTest ;
+    rdfs:label "kind test"@en ;
+    skos:definition "A node test that matches a node by kind, including element, attribute, document, text, comment, and processing-instruction tests."@en ;
+    cov:clauseNumber "3.3.2.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Schema element tests and schema attribute tests are this class. They do not import a structures ontology."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Predicate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "predicate"@en ;
+    skos:definition "A condition attached to a step or a filter. It is evaluated once per candidate item."@en ;
+    cov:clauseNumber "3.3.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The condition is an expression. The predicate individual is the attachment of that condition."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:SequenceExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "sequence expression"@en ;
+    skos:definition "An expression that builds a sequence by concatenation or by the range operator."@en ;
+    cov:clauseNumber "3.4.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The sequence is xdm:Sequence. Comma and range do not declare a second sequence class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:NodeCombination a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:SequenceExpression ;
+    rdfs:label "node combination"@en ;
+    skos:definition "An expression that combines two node sequences by union, intersection, or difference."@en ;
+    cov:clauseNumber "3.4.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The operands and the result are XDM sequences of nodes. Duplicates are removed by node identity, which is not a node-set class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ArithmeticExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "arithmetic expression"@en ;
+    skos:definition "An expression that applies a numeric operator to two operands, or a unary plus or minus."@en ;
+    cov:clauseNumber "3.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The operator mapping names a function in the function library. This class does not axiomatize that function."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StringConcatenationExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "string concatenation expression"@en ;
+    skos:definition "An expression that concatenates the string values of its operands."@en ;
+    cov:clauseNumber "3.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Atomization of the operands is a separate event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ComparisonExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "comparison expression"@en ;
+    skos:definition "An expression that compares values, general sequences, or nodes."@en ;
+    cov:clauseNumber "3.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The three comparison forms are subclasses and are not one operator."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ValueComparison a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:ComparisonExpression ;
+    rdfs:label "value comparison"@en ;
+    skos:definition "A comparison of two singleton atomic values."@en ;
+    cov:clauseNumber "3.7.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Each operand is atomized. The comparison function stays in the function library."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:GeneralComparison a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:ComparisonExpression ;
+    rdfs:label "general comparison"@en ;
+    skos:definition "A comparison that is true when any pair of atomic values from the two operand sequences satisfies the corresponding value comparison."@en ;
+    cov:clauseNumber "3.7.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Existential quantification over the pairs is not a second quantifier class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:NodeComparison a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:ComparisonExpression ;
+    rdfs:label "node comparison"@en ;
+    skos:definition "A comparison of two nodes by identity or by document order."@en ;
+    cov:clauseNumber "3.7.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Document order is xdm:precedes. The nodes are XDM nodes."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:LogicalExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "logical expression"@en ;
+    skos:definition "An expression that applies and or or to the effective boolean values of its operands."@en ;
+    cov:clauseNumber "3.8" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The effective boolean value table is not a class hierarchy."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ForExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "for expression"@en ;
+    skos:definition "An expression that binds a variable to each item of a sequence and evaluates a return expression once per item."@en ;
+    cov:clauseNumber "3.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The binding is a variable binding. The return clause is an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:LetExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "let expression"@en ;
+    skos:definition "An expression that binds a variable to one sequence and evaluates a return expression once."@en ;
+    cov:clauseNumber "3.10" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The binding is a variable binding."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ConditionalExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "conditional expression"@en ;
+    skos:definition "An expression that evaluates one of two branches according to the effective boolean value of a test."@en ;
+    cov:clauseNumber "3.12" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The test and the two branches are expressions."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:QuantifiedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "quantified expression"@en ;
+    skos:definition "An expression that tests whether some or every binding of a variable satisfies a condition."@en ;
+    cov:clauseNumber "3.13" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Some and every are this class. The condition is an expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:SequenceTypeExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "sequence type expression"@en ;
+    skos:definition "An expression that tests, casts, or treats a value against a sequence type."@en ;
+    cov:clauseNumber "3.14" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The sequence type is a powertype. It is not a schema datatype."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:InstanceOfExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:SequenceTypeExpression ;
+    rdfs:label "instance of expression"@en ;
+    skos:definition "An expression that is true when a value matches a sequence type."@en ;
+    cov:clauseNumber "3.14.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Matching is a judgement. It is not an rdfs:subClassOf axiom."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:CastExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:SequenceTypeExpression ;
+    rdfs:label "cast expression"@en ;
+    skos:definition "An expression that converts an atomic value to a target atomic type."@en ;
+    cov:clauseNumber "3.14.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The cast table is not an OWL axiom. The target type stays in the datatype ontology."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:CastableExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:SequenceTypeExpression ;
+    rdfs:label "castable expression"@en ;
+    skos:definition "An expression that is true when a cast to a target atomic type would succeed."@en ;
+    cov:clauseNumber "3.14.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The target type stays in the datatype ontology."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:TreatExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:SequenceTypeExpression ;
+    rdfs:label "treat expression"@en ;
+    skos:definition "An expression that checks a value against a sequence type and yields the same value, or raises a type error."@en ;
+    cov:clauseNumber "3.14.5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Treat does not build a new value."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:SimpleMapExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "simple map expression"@en ;
+    skos:definition "An expression that evaluates a right-hand expression once for each item of a left-hand sequence and concatenates the results."@en ;
+    cov:clauseNumber "3.15" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The operator is not a path step and not an XDM map."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:ArrowExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf xpath31:Expression ;
+    rdfs:label "arrow expression"@en ;
+    skos:definition "An expression that supplies a left-hand sequence as the first argument of a following function."@en ;
+    cov:clauseNumber "3.16" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The function call is a separate expression."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StaticContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "static context"@en ;
+    skos:definition "The information available while an expression is analyzed, before it is evaluated."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Components include compatibility mode, in-scope names, the static base URI, and known function signatures. This class was not a class of the data model."@en ;
+    owl:disjointWith xpath31:DynamicContext , xpath31:Focus , xpath31:CompatibilityMode , xpath31:StaticBaseUri ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:DynamicContext a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "dynamic context"@en ;
+    skos:definition "The information available while an expression is evaluated, including every static-context component and the focus."@en ;
+    cov:clauseNumber "2.1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This class was not a class of the data model. It is not a subclass of the static context: the two are different individuals, and the dynamic context refers to the static context."@en ;
+    owl:disjointWith xpath31:Focus ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Focus a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "focus"@en ;
+    skos:definition "The context item, the context position, and the context size of an evaluation."@en ;
+    cov:clauseNumber "2.1.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The context item is an XDM item. When that item is a node it is the context node, which is not a second class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:CompatibilityMode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xpath31:XPathProcessor ] ;
+    rdfs:label "XPath 1.0 compatibility mode"@en ;
+    skos:definition "An intrinsic mode of a processor. It is in effect when the processor applies the backward-compatibility rules."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The mode inheres in the processor. The static context refers to the mode and is not its bearer. The mode is not a language and not a subclass of the 1999 language."@en ;
+    owl:disjointWith xpath31:XPath31Language , xpath31:StaticContext , xpath31:DynamicContext ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StaticTypingFeature a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:IntrinsicMode ;
+    rdfs:subClassOf [ a owl:Restriction ; owl:onProperty gufo:inheresIn ; owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ; owl:onClass xpath31:XPathProcessor ] ;
+    rdfs:label "static typing feature"@en ;
+    skos:definition "An optional intrinsic mode of a processor. It is in effect when the processor reports type errors during static analysis."@en ;
+    cov:clauseNumber "4.1" ;
+    rdfs:comment "Particular: intrinsic mode. Stereotype: gufo:Kind. The feature inheres in the processor. It may be in effect together with compatibility mode. It is not a language."@en ;
+    owl:disjointWith xpath31:XPath31Language ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StaticBaseUri a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "static base URI"@en ;
+    skos:definition "The absolute URI a static context uses to resolve a relative URI reference."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. It is a component of an abstract static context. It is not a quality, and it does not inhere in a document or an element. Alignment with the XML Base quality is in the alignment module."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StaticallyKnownNamespace a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "statically known namespace"@en ;
+    skos:definition "A prefix binding that is known while an expression is analyzed."@en ;
+    cov:clauseNumber "2.1.1" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The cited Namespaces editions are not the modeled editions, so this class is not a subclass of a Namespaces class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:VariableBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "variable binding"@en ;
+    skos:definition "The binding of a variable name to one sequence."@en ;
+    cov:clauseNumber "3.9" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A for expression or a let expression uses a binding. The binding is not the variable reference."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:SequenceType a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    rdfs:label "sequence type"@en ;
+    skos:definition "A type of sequence. It categorizes sequences. It is not itself a sequence."@en ;
+    cov:clauseNumber "2.5.4" ;
+    rdfs:comment "Stereotype: gufo:Type. item tests, function tests, map tests, and array tests are sequence types and are not schema datatypes. This class is not a datatype class. xs:untyped and xs:untypedAtomic stay in the data model."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:XPathProcessor a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:FunctionalComplex ;
+    rdfs:label "XPath processor"@en ;
+    skos:definition "A processor that analyzes and evaluates XPath 3.1 expressions for a host language."@en ;
+    cov:clauseNumber "4" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. A functional complex. The processor is not the evaluation event and not the language."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StaticAnalysis a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "static analysis"@en ;
+    skos:definition "An event in which a processor analyzes one expression against one static context."@en ;
+    cov:clauseNumber "2.2.3.1" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The expression is not the event. A static error is a situation, not this event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Evaluation a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "dynamic evaluation"@en ;
+    skos:definition "An event in which a processor evaluates one expression against one dynamic context and obtains one sequence."@en ;
+    cov:clauseNumber "2.2.3.2" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The result is an XDM sequence. The expression is not the event."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:Atomization a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "atomization"@en ;
+    skos:definition "An event in which a processor replaces each item of a sequence by the atomic values of its typed value."@en ;
+    cov:clauseNumber "2.4.2" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The typed value of a node stays the XDM accessor. A function item has no typed value, and atomizing one raises a type error."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:RelativeUriResolution a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "relative URI resolution"@en ;
+    skos:definition "An event in which a processor expands a relative URI reference against a base URI."@en ;
+    cov:clauseNumber "2.4.6" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. During analysis the base is the static base URI. During evaluation the base depends on the expression. The expansion is not a second URI class."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:StaticError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "static error"@en ;
+    skos:definition "A situation in which static analysis of an expression fails."@en ;
+    cov:clauseNumber "2.3.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. A static error is a violation. Error codes are a registry, not one class per code."@en ;
+    owl:disjointWith xpath31:DynamicError ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:DynamicError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "dynamic error"@en ;
+    skos:definition "A situation in which dynamic evaluation of an expression fails."@en ;
+    cov:clauseNumber "2.3.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. A type error raised while evaluating is a dynamic error."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+
+xpath31:TypeError a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf xpath31:DynamicError ;
+    rdfs:label "type error"@en ;
+    skos:definition "A dynamic error raised when the type of a value is not the type the expression requires."@en ;
+    cov:clauseNumber "2.3.1" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. Under the static typing feature, a type error may be reported during static analysis. The error situation is still a dynamic error."@en ;
+    rdfs:isDefinedBy <https://hiltonroscoe.com/ns/gufo/xpath31#language> .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xpath31:PrimaryExpression xpath31:PostfixExpression xpath31:PathExpression xpath31:Step xpath31:SequenceExpression xpath31:ArithmeticExpression xpath31:StringConcatenationExpression xpath31:ComparisonExpression xpath31:LogicalExpression xpath31:ForExpression xpath31:LetExpression xpath31:ConditionalExpression xpath31:QuantifiedExpression xpath31:SequenceTypeExpression xpath31:SimpleMapExpression xpath31:ArrowExpression ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( xpath31:StaticAnalysis xpath31:Evaluation xpath31:Atomization xpath31:RelativeUriResolution ) .
+
+xpath31:Axis owl:equivalentClass [
+    a owl:Class ;
+    owl:oneOf ( xpath31:childAxis xpath31:descendantAxis xpath31:parentAxis xpath31:ancestorAxis xpath31:followingSiblingAxis xpath31:precedingSiblingAxis xpath31:followingAxis xpath31:precedingAxis xpath31:attributeAxis xpath31:selfAxis xpath31:descendantOrSelfAxis xpath31:ancestorOrSelfAxis xpath31:namespaceAxis )
+] .
+
+xpath31:childAxis a xpath31:Axis .
+
+xpath31:descendantAxis a xpath31:Axis .
+
+xpath31:parentAxis a xpath31:Axis .
+
+xpath31:ancestorAxis a xpath31:Axis .
+
+xpath31:followingSiblingAxis a xpath31:Axis .
+
+xpath31:precedingSiblingAxis a xpath31:Axis .
+
+xpath31:followingAxis a xpath31:Axis .
+
+xpath31:precedingAxis a xpath31:Axis .
+
+xpath31:attributeAxis a xpath31:Axis .
+
+xpath31:selfAxis a xpath31:Axis .
+
+xpath31:descendantOrSelfAxis a xpath31:Axis .
+
+xpath31:ancestorOrSelfAxis a xpath31:Axis .
+
+xpath31:namespaceAxis a xpath31:Axis .
+
+xpath31:hasOperand a owl:ObjectProperty ;
+    rdfs:domain xpath31:Expression ;
+    rdfs:range xpath31:Expression ;
+    rdfs:label "has operand"@en ;
+    skos:definition "Relates an expression to an expression that is its operand."@en ;
+    cov:clauseNumber "3" .
+
+xpath31:hasStep a owl:ObjectProperty ;
+    rdfs:domain xpath31:PathExpression ;
+    rdfs:range xpath31:Step ;
+    rdfs:label "has step"@en ;
+    skos:definition "Relates a path expression to an axis step it applies."@en ;
+    cov:clauseNumber "3.3.1" .
+
+xpath31:usesAxis a owl:ObjectProperty ;
+    rdfs:domain xpath31:Step ;
+    rdfs:range xpath31:Axis ;
+    rdfs:label "uses axis"@en ;
+    skos:definition "Relates an axis step to the axis it applies."@en ;
+    cov:clauseNumber "3.3.2.1" .
+
+xpath31:hasNodeTest a owl:ObjectProperty ;
+    rdfs:domain xpath31:Step ;
+    rdfs:range xpath31:NodeTest ;
+    rdfs:label "has node test"@en ;
+    skos:definition "Relates an axis step to the node test it applies."@en ;
+    cov:clauseNumber "3.3.2.2" .
+
+xpath31:hasPredicate a owl:ObjectProperty ;
+    rdfs:domain xpath31:Step ;
+    rdfs:range xpath31:Predicate ;
+    rdfs:label "has predicate"@en ;
+    skos:definition "Relates an axis step to a predicate attached to it."@en ;
+    cov:clauseNumber "3.3.3" .
+
+xpath31:predicateCondition a owl:ObjectProperty ;
+    rdfs:domain xpath31:Predicate ;
+    rdfs:range xpath31:Expression ;
+    rdfs:label "predicate condition"@en ;
+    skos:definition "Relates a predicate to the expression that is its condition."@en ;
+    cov:clauseNumber "3.3.3" .
+
+xpath31:evaluates a owl:ObjectProperty ;
+    rdfs:domain xpath31:Evaluation ;
+    rdfs:range xpath31:Expression ;
+    rdfs:label "evaluates"@en ;
+    skos:definition "Relates an evaluation to the expression it evaluates."@en ;
+    cov:clauseNumber "2.2.3.2" .
+
+xpath31:hasResult a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:Evaluation ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "has result"@en ;
+    skos:definition "Relates an evaluation to the one sequence that is its result."@en ;
+    cov:clauseNumber "2.2.3.2" .
+
+xpath31:hasDynamicContext a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:Evaluation ;
+    rdfs:range xpath31:DynamicContext ;
+    rdfs:label "has dynamic context"@en ;
+    skos:definition "Relates an evaluation to the dynamic context it uses."@en ;
+    cov:clauseNumber "2.1.2" .
+
+xpath31:performedBy a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xpath31:StaticAnalysis xpath31:Evaluation xpath31:Atomization xpath31:RelativeUriResolution ) ] ;
+    rdfs:range xpath31:XPathProcessor ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates an analysis, an evaluation, an atomization, or a URI resolution to the processor that performs it."@en ;
+    cov:clauseNumber "4" .
+
+xpath31:analyzes a owl:ObjectProperty ;
+    rdfs:domain xpath31:StaticAnalysis ;
+    rdfs:range xpath31:Expression ;
+    rdfs:label "analyzes"@en ;
+    skos:definition "Relates a static analysis to the expression it analyzes."@en ;
+    cov:clauseNumber "2.2.3.1" .
+
+xpath31:hasAnalysisContext a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticAnalysis ;
+    rdfs:range xpath31:StaticContext ;
+    rdfs:label "has analysis context"@en ;
+    skos:definition "Relates a static analysis to the static context it uses."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xpath31:hasStaticContext a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:DynamicContext ;
+    rdfs:range xpath31:StaticContext ;
+    rdfs:label "has static context"@en ;
+    skos:definition "Relates a dynamic context to the static context whose components it includes."@en ;
+    cov:clauseNumber "2.1.2" .
+
+xpath31:hasFocus a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:DynamicContext ;
+    rdfs:range xpath31:Focus ;
+    rdfs:label "has focus"@en ;
+    skos:definition "Relates a dynamic context to its focus."@en ;
+    cov:clauseNumber "2.1.2" .
+
+xpath31:contextItem a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:Focus ;
+    rdfs:range xdm:Item ;
+    rdfs:label "context item"@en ;
+    skos:definition "Relates a focus to the XDM item that is the context item."@en ;
+    cov:clauseNumber "2.1.2" .
+
+xpath31:contextPosition a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:Focus ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "context position"@en ;
+    skos:definition "Relates a focus to the 1-based position of the context item."@en ;
+    cov:clauseNumber "2.1.2" .
+
+xpath31:contextSize a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:Focus ;
+    rdfs:range xsd:nonNegativeInteger ;
+    rdfs:label "context size"@en ;
+    skos:definition "Relates a focus to the number of items in the sequence being processed."@en ;
+    cov:clauseNumber "2.1.2" .
+
+xpath31:hasCompatibilityMode a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticContext ;
+    rdfs:range xpath31:CompatibilityMode ;
+    rdfs:label "has compatibility mode"@en ;
+    skos:definition "Relates a static context to the compatibility mode it refers to. The context is not the bearer of the mode."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xpath31:hasStaticTypingFeature a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticContext ;
+    rdfs:range xpath31:StaticTypingFeature ;
+    rdfs:label "has static typing feature"@en ;
+    skos:definition "Relates a static context to the static typing feature it refers to."@en ;
+    cov:clauseNumber "4.1" .
+
+xpath31:hasStaticBaseUri a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticContext ;
+    rdfs:range xpath31:StaticBaseUri ;
+    rdfs:label "has static base URI"@en ;
+    skos:definition "Relates a static context to the static base URI component it carries."@en ;
+    cov:clauseNumber "2.4.6" .
+
+xpath31:absoluteUri a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticBaseUri ;
+    rdfs:range xsd:anyURI ;
+    rdfs:label "absolute URI"@en ;
+    skos:definition "Relates a static base URI component to the absolute URI literal it carries. This is not a second URI class."@en ;
+    cov:clauseNumber "2.4.6" .
+
+xpath31:hasKnownNamespace a owl:ObjectProperty ;
+    rdfs:domain xpath31:StaticContext ;
+    rdfs:range xpath31:StaticallyKnownNamespace ;
+    rdfs:label "has known namespace"@en ;
+    skos:definition "Relates a static context to a prefix binding known during analysis."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xpath31:prefix a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticallyKnownNamespace ;
+    rdfs:range xsd:string ;
+    rdfs:label "prefix"@en ;
+    skos:definition "Relates a statically known namespace to its prefix."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xpath31:boundNamespace a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:StaticallyKnownNamespace ;
+    rdfs:range xsd:string ;
+    rdfs:label "bound namespace"@en ;
+    skos:definition "Relates a statically known namespace to the namespace name it binds."@en ;
+    cov:clauseNumber "2.1.1" .
+
+xpath31:hasBinding a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xpath31:ForExpression xpath31:LetExpression ) ] ;
+    rdfs:range xpath31:VariableBinding ;
+    rdfs:label "has binding"@en ;
+    skos:definition "Relates a for expression or a let expression to a variable binding."@en ;
+    cov:clauseNumber "3.9" .
+
+xpath31:bindsName a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:VariableBinding ;
+    rdfs:range xsd:string ;
+    rdfs:label "binds name"@en ;
+    skos:definition "Relates a variable binding to the variable name it binds."@en ;
+    cov:clauseNumber "3.9" .
+
+xpath31:boundSequence a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:VariableBinding ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "bound sequence"@en ;
+    skos:definition "Relates a variable binding to the sequence it binds."@en ;
+    cov:clauseNumber "3.9" .
+
+xpath31:hasFunction a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xpath31:FunctionCall xpath31:NamedFunctionReference xpath31:InlineFunctionExpression xpath31:DynamicFunctionCall ) ] ;
+    rdfs:range xdm:FunctionItem ;
+    rdfs:label "has function"@en ;
+    skos:definition "Relates a call or a function reference to the function item it uses. The call is not the function item."@en ;
+    cov:clauseNumber "3.1.5" .
+
+xpath31:atomizes a owl:ObjectProperty ;
+    rdfs:domain xpath31:Atomization ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "atomizes"@en ;
+    skos:definition "Relates an atomization to the sequence it atomizes."@en ;
+    cov:clauseNumber "2.4.2" .
+
+xpath31:hasAtomicResult a owl:ObjectProperty ;
+    rdfs:domain xpath31:Atomization ;
+    rdfs:range xsddt:AtomicValue ;
+    rdfs:label "has atomic result"@en ;
+    skos:definition "Relates an atomization to an atomic value in its result. The atomic value is xsddt:AtomicValue."@en ;
+    cov:clauseNumber "2.4.2" .
+
+xpath31:resolvesAgainst a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain xpath31:RelativeUriResolution ;
+    rdfs:range xpath31:StaticBaseUri ;
+    rdfs:label "resolves against"@en ;
+    skos:definition "Relates a relative URI resolution to the static base URI it expands against."@en ;
+    cov:clauseNumber "2.4.6" .
+
+xpath31:indicatesSequenceType a owl:ObjectProperty ;
+    rdfs:domain xpath31:SequenceTypeExpression ;
+    rdfs:range xpath31:SequenceType ;
+    rdfs:label "indicates sequence type"@en ;
+    skos:definition "Relates a sequence type expression to the sequence type it names."@en ;
+    cov:clauseNumber "3.14" .
+
+xpath31:matchesSequence a owl:ObjectProperty ;
+    rdfs:domain xpath31:SequenceType ;
+    rdfs:range xdm:Sequence ;
+    rdfs:label "matches sequence"@en ;
+    skos:definition "Relates a sequence type to a sequence that matches it. The type is not the sequence."@en ;
+    cov:clauseNumber "2.5.4" .
+
+xpath31:raisedFor a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( xpath31:StaticError xpath31:DynamicError ) ] ;
+    rdfs:range xpath31:Expression ;
+    rdfs:label "raised for"@en ;
+    skos:definition "Relates a static error or a dynamic error to the expression it concerns. The expression is an abstract individual, so this property is not markup:violationSubject, whose range is an endurant."@en ;
+    cov:clauseNumber "2.3.1" .

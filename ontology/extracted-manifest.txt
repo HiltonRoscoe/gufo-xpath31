@@ -1,0 +1,169 @@
+FILE references/REC-xpath-31-20170321.html
+SECTIONS
+xml-path-language-xpath-3-1		  XML Path Language (XPath) 3.1           
+w3c-recommendation-21-march-2017	xml-path-language-xpath-3-1	  W3C Recommendation 21 March 2017          
+abstract	xml-path-language-xpath-3-1	  Abstract          
+status-of-this-document	xml-path-language-xpath-3-1	  Status of this Document          
+toc	xml-path-language-xpath-3-1	  Table of Contents          
+1-introduction	xml-path-language-xpath-3-1	  1 Introduction             
+dt-implementation-dependent	xml-path-language-xpath-3-1	  2 Basics             
+dt-URI	dt-implementation-dependent	  2.1 Expression Context                
+dt-expression-context	dt-URI	  2.1.1 Static Context                   
+id-static-decimal-format-minus-sign	dt-URI	  2.1.2 Dynamic Context                   
+dt-environment-variables	dt-implementation-dependent	  2.2 Processing                   Model                
+2-2-1-data-model-generation	dt-environment-variables	  2.2.1 Data Model Generation                   
+dt-type-annotation	dt-environment-variables	  2.2.2 Schema Import Processing                   
+2-2-3-expression-processing	dt-environment-variables	  2.2.3 Expression                      Processing                   
+2-2-3-1-static-analysis-phase	2-2-3-expression-processing	  2.2.3.1 Static Analysis Phase                      
+dt-static-type	2-2-3-expression-processing	  2.2.3.2 Dynamic Evaluation Phase                      
+dt-dynamic-type	dt-environment-variables	  2.2.4 Consistency Constraints                   
+2-3-error-handling	dt-implementation-dependent	  2.3 Error Handling                
+2-3-1-kinds-of-errors	2-3-error-handling	  2.3.1 Kinds of Errors                   
+dt-warning	2-3-error-handling	  2.3.2 Identifying and Reporting Errors                   
+2-3-3-handling-dynamic-errors	2-3-error-handling	  2.3.3 Handling Dynamic Errors                   
+dt-error-value	2-3-error-handling	  2.3.4 Errors and                      Optimization                   
+2-4-concepts	dt-implementation-dependent	  2.4 Concepts                
+2-4-1-document-order	2-4-concepts	  2.4.1 Document Order                   
+dt-reverse-document-order	2-4-concepts	  2.4.2 Atomization                   
+dt-atomization	2-4-concepts	  2.4.3 Effective Boolean Value                   
+dt-ebv	2-4-concepts	  2.4.4 Input Sources                   
+2-4-5-uri-literals	2-4-concepts	  2.4.5 URI Literals                   
+2-4-6-resolving-a-relative-uri-reference	2-4-concepts	  2.4.6 Resolving a Relative URI Reference                   
+dt-resolve-relative-uri	dt-implementation-dependent	  2.5 Types                
+dt-pure-union-type	dt-resolve-relative-uri	  2.5.1 Predefined Schema Types                   
+dt-xs-error	dt-resolve-relative-uri	  2.5.2 Namespace-sensitive Types                   
+dt-namespace-sensitive	dt-resolve-relative-uri	  2.5.3 Typed Value and String Value                   
+dt-string-value	dt-resolve-relative-uri	  2.5.4 SequenceType Syntax                   
+noid_d3e4868.doc-xpath31-ArrayTest	dt-resolve-relative-uri	  2.5.5 SequenceType Matching                   
+dt-subtype-substitution	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.1 Matching a SequenceType and a Value                      
+2-5-5-2-matching-an-itemtype-and-an-item	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.2 Matching an ItemType and an Item                      
+2-5-5-3-element-test	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.3 Element Test                      
+noid_d3e5727.doc-xpath31-TypeName	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.4 Schema Element Test                      
+noid_d3e6045.doc-xpath31-ElementName	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.5 Attribute Test                      
+noid_d3e6187.doc-xpath31-TypeName	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.6 Schema Attribute Test                      
+noid_d3e6373.doc-xpath31-AttributeName	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.7 Function Test                      
+doc-xpath31-TypedFunctionTest	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.8 Map Test                      
+doc-xpath31-TypedMapTest	noid_d3e4868.doc-xpath31-ArrayTest	  2.5.5.9 Array Test                      
+doc-xpath31-TypedArrayTest	dt-resolve-relative-uri	  2.5.6 SequenceType Subtype Relationships                   
+dt-subtype	doc-xpath31-TypedArrayTest	  2.5.6.1 The judgement  subtype(A, B)                                                
+2-5-6-2-the-judgement-subtype-itemtype-ai-bi	doc-xpath31-TypedArrayTest	  2.5.6.2 The judgement  subtype-itemtype(Ai, Bi)                                                 
+2-5-7-xs-error	dt-resolve-relative-uri	  2.5.7 xs:error                   
+2-6-comments	dt-implementation-dependent	  2.6 Comments                
+doc-xpath31-CommentContents	xml-path-language-xpath-3-1	  3 Expressions             
+doc-xpath31-ExprSingle	doc-xpath31-CommentContents	  3.1 Primary Expressions                
+doc-xpath31-FunctionItemExpr	doc-xpath31-ExprSingle	  3.1.1 Literals                   
+id-string-literal	doc-xpath31-ExprSingle	  3.1.2 Variable References                   
+dt-variable-reference	doc-xpath31-ExprSingle	  3.1.3 Parenthesized Expressions                   
+doc-xpath31-ParenthesizedExpr	doc-xpath31-ExprSingle	  3.1.4 Context Item Expression                   
+doc-xpath31-ContextItemExpr	doc-xpath31-ExprSingle	  3.1.5 Static Function Calls                   
+dt-partial-function-application	doc-xpath31-ContextItemExpr	  3.1.5.1 Evaluating Static and Dynamic Function Calls                      
+d2e10227	doc-xpath31-ContextItemExpr	  3.1.5.2 Function Conversion Rules                      
+dt-function-conversion	doc-xpath31-ContextItemExpr	  3.1.5.3 Function Coercion                      
+dt-function-item-coercion	doc-xpath31-ExprSingle	  3.1.6 Named Function References                   
+dt-named-func	doc-xpath31-ExprSingle	  3.1.7 Inline Function Expressions                   
+dt-anonymous-function	doc-xpath31-ExprSingle	  3.1.8 Enclosed Expressions                   
+dt-content-expression	doc-xpath31-CommentContents	  3.2 Postfix Expressions                
+dt-filter-expression	dt-content-expression	  3.2.1 Filter Expressions                   
+doc-xpath31-Predicate	dt-content-expression	  3.2.2 Dynamic Function Calls                   
+dt-dynamic-function-invocation	doc-xpath31-CommentContents	  3.3 Path Expressions                
+dt-path-expression	dt-dynamic-function-invocation	  3.3.1 Relative Path Expressions                   
+Chg-slash-note	dt-path-expression	  3.3.1.1 Path operator ( / )                      
+3-3-2-steps	dt-dynamic-function-invocation	  3.3.2 Steps                   
+dt-axis-step	3-3-2-steps	  3.3.2.1 Axes                      
+dt-principal-node-kind	3-3-2-steps	  3.3.2.2 Node Tests                      
+dt-kind-test	dt-dynamic-function-invocation	  3.3.3 Predicates within Steps                   
+dt-predicate	dt-dynamic-function-invocation	  3.3.4 Unabbreviated Syntax                   
+3-3-5-abbreviated-syntax	dt-dynamic-function-invocation	  3.3.5 Abbreviated Syntax                   
+doc-xpath31-AbbrevReverseStep	doc-xpath31-CommentContents	  3.4 Sequence Expressions                
+3-4-1-constructing-sequences	doc-xpath31-AbbrevReverseStep	  3.4.1 Constructing Sequences                   
+dt-comma-operator	doc-xpath31-AbbrevReverseStep	  3.4.2 Combining Node Sequences                   
+doc-xpath31-IntersectExceptExpr	doc-xpath31-CommentContents	  3.5 Arithmetic Expressions                
+note-consecutive-unary-ops	doc-xpath31-CommentContents	  3.6 String Concatenation Expressions                
+doc-xpath31-StringConcatExpr	doc-xpath31-CommentContents	  3.7 Comparison Expressions                
+doc-xpath31-NodeComp	doc-xpath31-StringConcatExpr	  3.7.1 Value Comparisons                   
+3-7-2-general-comparisons	doc-xpath31-StringConcatExpr	  3.7.2 General Comparisons                   
+3-7-3-node-comparisons	doc-xpath31-StringConcatExpr	  3.7.3 Node Comparisons                   
+3-8-logical-expressions	doc-xpath31-CommentContents	  3.8 Logical Expressions                
+doc-xpath31-AndExpr	doc-xpath31-CommentContents	  3.9 For Expressions                
+doc-xpath31-SimpleForBinding	doc-xpath31-CommentContents	  3.10 Let Expressions                
+doc-xpath31-SimpleLetBinding	doc-xpath31-CommentContents	  3.11 Maps and Arrays                
+3-11-1-maps	doc-xpath31-SimpleLetBinding	  3.11.1 Maps                   
+dt-associated-value	3-11-1-maps	  3.11.1.1 Map Constructors                      
+map-book	3-11-1-maps	  3.11.1.2 Map Lookup using Function Call Syntax                      
+3-11-2-arrays	doc-xpath31-SimpleLetBinding	  3.11.2 Arrays                   
+3-11-2-1-array-constructors	3-11-2-arrays	  3.11.2.1 Array Constructors                      
+doc-xpath31-CurlyArrayConstructor	3-11-2-arrays	  3.11.2.2 Array Lookup using Function Call Syntax                      
+3-11-3-the-lookup-operator-for-maps-and-arrays	doc-xpath31-SimpleLetBinding	  3.11.3 The Lookup Operator ("?") for Maps and Arrays                   
+3-11-3-1-unary-lookup	3-11-3-the-lookup-operator-for-maps-and-arrays	  3.11.3.1 Unary Lookup                      
+doc-xpath31-KeySpecifier	3-11-3-the-lookup-operator-for-maps-and-arrays	  3.11.3.2 Postfix Lookup                      
+doc-xpath31-Lookup	doc-xpath31-CommentContents	  3.12 Conditional Expressions                
+doc-xpath31-IfExpr	doc-xpath31-CommentContents	  3.13 Quantified Expressions                
+doc-xpath31-QuantifiedExpr	doc-xpath31-CommentContents	  3.14 Expressions on SequenceTypes                
+3-14-1-instance-of	doc-xpath31-QuantifiedExpr	  3.14.1 Instance Of                   
+doc-xpath31-InstanceofExpr	doc-xpath31-QuantifiedExpr	  3.14.2 Cast                   
+doc-xpath31-SingleType	doc-xpath31-QuantifiedExpr	  3.14.3 Castable                   
+noid_d3e16481.doc-xpath31-SingleType	doc-xpath31-QuantifiedExpr	  3.14.4 Constructor Functions                   
+dt-constructor-function	doc-xpath31-QuantifiedExpr	  3.14.5 Treat                   
+doc-xpath31-TreatExpr	doc-xpath31-CommentContents	  3.15 Simple map operator ( ! )                
+doc-xpath31-SimpleMapExpr	doc-xpath31-CommentContents	  3.16 Arrow operator ( => )                
+dt-arrow-operator	xml-path-language-xpath-3-1	  4 Conformance             
+may	dt-arrow-operator	  4.1 Static Typing Feature                
+dt-xpath-static-typing-feature	xml-path-language-xpath-3-1	  A XPath 3.1 Grammar             
+a-1-ebnf	dt-xpath-static-typing-feature	  A.1 EBNF                
+prod-xpath31-EQName	a-1-ebnf	  A.1.1 Notation                   
+terminal	a-1-ebnf	  A.1.2 Extra-grammatical Constraints                   
+parse-note-occurrence-indicators	a-1-ebnf	  A.1.3 Grammar Notes                   
+parse-note-comments	dt-xpath-static-typing-feature	  A.2 Lexical structure                
+a-2-1-terminal-symbols	parse-note-comments	  A.2.1 Terminal Symbols                   
+prod-xpath31-CommentContents	parse-note-comments	  A.2.2 Terminal Delimitation                   
+symbolseparators	parse-note-comments	  A.2.3 End-of-Line Handling                   
+a-2-3-1-xml-1-0-end-of-line-handling	symbolseparators	  A.2.3.1 XML 1.0 End-of-Line Handling                      
+a-2-3-2-xml-1-1-end-of-line-handling	symbolseparators	  A.2.3.2 XML 1.1 End-of-Line Handling                      
+a-2-4-whitespace-rules	parse-note-comments	  A.2.4 Whitespace Rules                   
+a-2-4-1-default-whitespace-handling	a-2-4-whitespace-rules	  A.2.4.1 Default Whitespace Handling                      
+IgnorableWhitespace	a-2-4-whitespace-rules	  A.2.4.2 Explicit Whitespace Handling                      
+ws-explicit	dt-xpath-static-typing-feature	  A.3 Reserved Function Names                
+a-4-precedence-order-non-normative	dt-xpath-static-typing-feature	  A.4 Precedence Order (Non-Normative)                
+b-type-promotion-and-operator-mapping	xml-path-language-xpath-3-1	  B Type Promotion and Operator Mapping             
+b-1-type-promotion	b-type-promotion-and-operator-mapping	  B.1 Type Promotion                
+dt-type-promotion	b-type-promotion-and-operator-mapping	  B.2 Operator Mapping                
+dt-gregorian	xml-path-language-xpath-3-1	  C Context Components             
+c-1-static-context-components	dt-gregorian	  C.1 Static Context                   Components                
+c-2-dynamic-context-components	dt-gregorian	  C.2 Dynamic Context Components                
+d-implementation-defined-items	xml-path-language-xpath-3-1	  D Implementation-Defined Items             
+e-references	xml-path-language-xpath-3-1	  E References             
+e-1-normative-references	e-references	  E.1 Normative References                
+xslt-xquery-serialization-31	e-references	  E.2 Non-normative References                
+XPTR	e-references	  E.3 Background Material                
+xslt	xml-path-language-xpath-3-1	  F Error Conditions             
+ERRXQDY0137	xml-path-language-xpath-3-1	  G Glossary (Non-Normative)             
+GLid-static-decimal-format-zero-digit	xml-path-language-xpath-3-1	  H Backwards Compatibility (Non-Normative)             
+h-1-incompatibilities-relative-to-xpath-3-0	GLid-static-decimal-format-zero-digit	  H.1 Incompatibilities relative to XPath 3.0                
+h-2-incompatibilities-relative-to-xpath-2-0	GLid-static-decimal-format-zero-digit	  H.2 Incompatibilities relative to XPath  2.0                                    
+h-3-incompatibilities-relative-to-xpath-1-0	GLid-static-decimal-format-zero-digit	  H.3 Incompatibilities relative to XPath 1.0                
+h-3-1-incompatibilities-when-compatibility-mode-is-true	h-3-incompatibilities-relative-to-xpath-1-0	  H.3.1 Incompatibilities when Compatibility Mode is true                   
+h-3-2-incompatibilities-when-compatibility-mode-is-false	h-3-incompatibilities-relative-to-xpath-1-0	  H.3.2 Incompatibilities when Compatibility Mode is false                   
+h-3-3-incompatibilities-when-using-a-schema	h-3-incompatibilities-relative-to-xpath-1-0	  H.3.3 Incompatibilities when using a Schema                   
+i-change-log-non-normative	xml-path-language-xpath-3-1	  I Change Log (Non-Normative)             
+i-1-changes-since-the-candidate-recommendation-of-17-december-2015	i-change-log-non-normative	  I.1 Changes since the Candidate Recommendation of 17 December 2015                
+i-1-1-substantive-changes	i-1-changes-since-the-candidate-recommendation-of-17-december-2015	  I.1.1 Substantive Changes                   
+i-1-2-editorial-changes	i-1-changes-since-the-candidate-recommendation-of-17-december-2015	  I.1.2 Editorial Changes                   
+i-2-changes-introduced-in-the-candidate-recommendation-of-17-december-2015	i-change-log-non-normative	  I.2 Changes introduced in the Candidate Recommendation of 17 December 2015                
+i-2-1-substantive-changes	i-2-changes-introduced-in-the-candidate-recommendation-of-17-december-2015	  I.2.1 Substantive Changes                   
+i-2-2-editorial-changes	i-2-changes-introduced-in-the-candidate-recommendation-of-17-december-2015	  I.2.2 Editorial Changes                   
+i-3-changes-introduced-in-the-candidate-recommendation-of-18-december-2014	i-change-log-non-normative	  I.3 Changes introduced in the Candidate Recommendation of 18 December 2014                
+i-3-1-substantive-changes	i-3-changes-introduced-in-the-candidate-recommendation-of-18-december-2014	  I.3.1 Substantive Changes                   
+i-3-2-editorial-changes	i-3-changes-introduced-in-the-candidate-recommendation-of-18-december-2014	  I.3.2 Editorial Changes                   
+i-4-changes-introduced-in-prior-working-drafts	i-change-log-non-normative	  I.4 Changes introduced in prior Working Drafts                
+PRODUCTIONS
+PROVISIONS
+dt-arrow-operator	MUST	[ Definition : MUST means that the item is an absolute requirement of the specification.] [ Definition : MUST NOT means that the item is an absolute prohibition of the specification.] [ Definition : MAY means that an item is truly optional.] XPath is intended primarily as a component that can be used by other specifications.
+dt-arrow-operator	MUST NOT	Specifications that set conformance criteria for their use of XPath MUST NOT change the syntactic or semantic definitions of XPath as given in this specification, except by subsetting and/or compatible extensions.
+dt-arrow-operator	MUST	If a language is described as an extension of XPath, then every expression that conforms to the XPath grammar MUST behave as described in this specification.
+may	MAY	[ Definition : The Static Typing Feature is an optional feature of XPath that provides support for static semantics, and requires implementations to detect and report type errors during the static analysis phase .] Specifications that use XPath MAY specify conformance criteria for use of the Static Typing Feature.
+may	MAY	If an implementation does not support the Static Typing Feature , but can nevertheless determine during the static analysis phase that an XPath expression , if evaluated, would necessarily raise a dynamic error or that an expression, if evaluated, would necessarily raise a type error , the implementation MAY raise that error during the static analysis phase.
+xslt	MAY	err:XQST0046 An implementation MAY raise a static error if the value of a BracedURILiteral is of nonzero length and is neither an absolute URI nor a relative URI .
+ERRXQDY0137	MAY	may MAY means that an item is truly optional.
+ERRXQDY0137	MUST	must MUST means that the item is an absolute requirement of the specification.
+ERRXQDY0137	MUST NOT	must not MUST NOT means that the item is an absolute prohibition of the specification.
+i-2-2-editorial-changes	MUST NOT	Modified 4 Conformance to use the term MUST NOT .

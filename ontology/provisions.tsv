@@ -1,0 +1,10 @@
+dt-arrow-operator	MUST	[ Definition : MUST means that the item is an absolute requirement of the specification.] [ Definition : MUST NOT means that the item is an absolute prohibition of the specification.] [ Definition : MAY means that an item is truly optional.] XPath is intended primarily as a component that can be used by other specifications.
+dt-arrow-operator	MUST NOT	Specifications that set conformance criteria for their use of XPath MUST NOT change the syntactic or semantic definitions of XPath as given in this specification, except by subsetting and/or compatible extensions.
+dt-arrow-operator	MUST	If a language is described as an extension of XPath, then every expression that conforms to the XPath grammar MUST behave as described in this specification.
+may	MAY	[ Definition : The Static Typing Feature is an optional feature of XPath that provides support for static semantics, and requires implementations to detect and report type errors during the static analysis phase .] Specifications that use XPath MAY specify conformance criteria for use of the Static Typing Feature.
+may	MAY	If an implementation does not support the Static Typing Feature , but can nevertheless determine during the static analysis phase that an XPath expression , if evaluated, would necessarily raise a dynamic error or that an expression, if evaluated, would necessarily raise a type error , the implementation MAY raise that error during the static analysis phase.
+xslt	MAY	err:XQST0046 An implementation MAY raise a static error if the value of a BracedURILiteral is of nonzero length and is neither an absolute URI nor a relative URI .
+ERRXQDY0137	MAY	may MAY means that an item is truly optional.
+ERRXQDY0137	MUST	must MUST means that the item is an absolute requirement of the specification.
+ERRXQDY0137	MUST NOT	must not MUST NOT means that the item is an absolute prohibition of the specification.
+i-2-2-editorial-changes	MUST NOT	Modified 4 Conformance to use the term MUST NOT .
