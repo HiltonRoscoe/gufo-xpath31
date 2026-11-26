@@ -1,0 +1,118 @@
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xsddt: <https://hiltonroscoe.com/ns/gufo/xsddt#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Examples for the competency questions.
+# Imports the language module and XDM so property triples are property assertions.
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#language-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#language> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xsddt#values> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XPath 3.1 examples"@en ;
+    rdfs:comment "One processor, one compatibility mode, both contexts, one path, one evaluation, one sequence, one map, and one atomic value."@en .
+
+xpath31:sampleRecommendation a xpath31:XPath31Recommendation ;
+    markup:defines xpath31:sampleLanguage .
+
+xpath31:sampleLanguage a xpath31:XPath31Language .
+xpath31:sampleHost a xpath31:HostLanguage .
+
+xpath31:sampleProcessor a xpath31:XPathProcessor .
+
+xpath31:sampleMode a xpath31:CompatibilityMode ;
+    gufo:inheresIn xpath31:sampleProcessor .
+
+xpath31:sampleTyping a xpath31:StaticTypingFeature ;
+    gufo:inheresIn xpath31:sampleProcessor .
+
+xpath31:sampleBase a xpath31:StaticBaseUri ;
+    xpath31:absoluteUri "http://example.test/"^^xsd:anyURI .
+
+xpath31:sampleNamespace a xpath31:StaticallyKnownNamespace ;
+    xpath31:prefix "ex" ;
+    xpath31:boundNamespace "http://example.test/ns" .
+
+xpath31:sampleStatic a xpath31:StaticContext ;
+    xpath31:hasCompatibilityMode xpath31:sampleMode ;
+    xpath31:hasStaticTypingFeature xpath31:sampleTyping ;
+    xpath31:hasStaticBaseUri xpath31:sampleBase ;
+    xpath31:hasKnownNamespace xpath31:sampleNamespace .
+
+xpath31:sampleNode a xdm:ElementNode .
+xpath31:sampleAtom a xsddt:AtomicValue .
+xpath31:sampleFunction a xdm:FunctionItem .
+xpath31:sampleMap a xdm:MapItem .
+
+xpath31:sampleSequence a xdm:Sequence ;
+    xdm:hasMember xpath31:sampleNode ;
+    xdm:hasMember xpath31:sampleAtom .
+
+xpath31:sampleFocus a xpath31:Focus ;
+    xpath31:contextItem xpath31:sampleNode ;
+    xpath31:contextPosition "1"^^xsd:positiveInteger ;
+    xpath31:contextSize "1"^^xsd:nonNegativeInteger .
+
+xpath31:sampleDynamic a xpath31:DynamicContext ;
+    xpath31:hasStaticContext xpath31:sampleStatic ;
+    xpath31:hasFocus xpath31:sampleFocus .
+
+xpath31:sampleNameTest a xpath31:NameTest .
+xpath31:sampleStep a xpath31:Step ;
+    xpath31:usesAxis xpath31:childAxis ;
+    xpath31:hasNodeTest xpath31:sampleNameTest .
+
+xpath31:samplePath a xpath31:PathExpression ;
+    xpath31:hasStep xpath31:sampleStep .
+
+xpath31:sampleCall a xpath31:FunctionCall ;
+    xpath31:hasFunction xpath31:sampleFunction .
+
+xpath31:sampleMapConstructor a xpath31:MapConstructor .
+
+xpath31:sampleBinding a xpath31:VariableBinding ;
+    xpath31:bindsName "n" ;
+    xpath31:boundSequence xpath31:sampleSequence .
+
+xpath31:sampleLet a xpath31:LetExpression ;
+    xpath31:hasBinding xpath31:sampleBinding .
+
+xpath31:sampleSequenceType a xpath31:SequenceType ;
+    xpath31:matchesSequence xpath31:sampleSequence .
+
+xpath31:sampleAnalysis a xpath31:StaticAnalysis ;
+    xpath31:analyzes xpath31:samplePath ;
+    xpath31:hasAnalysisContext xpath31:sampleStatic ;
+    xpath31:performedBy xpath31:sampleProcessor .
+
+xpath31:sampleEvaluation a xpath31:Evaluation ;
+    xpath31:evaluates xpath31:samplePath ;
+    xpath31:hasDynamicContext xpath31:sampleDynamic ;
+    xpath31:hasResult xpath31:sampleSequence ;
+    xpath31:performedBy xpath31:sampleProcessor .
+
+xpath31:sampleMapEvaluation a xpath31:Evaluation ;
+    xpath31:evaluates xpath31:sampleMapConstructor ;
+    xpath31:hasDynamicContext xpath31:sampleDynamic ;
+    xpath31:hasResult xpath31:sampleMap ;
+    xpath31:performedBy xpath31:sampleProcessor .
+
+xpath31:sampleAtomization a xpath31:Atomization ;
+    xpath31:atomizes xpath31:sampleSequence ;
+    xpath31:hasAtomicResult xpath31:sampleAtom ;
+    xpath31:performedBy xpath31:sampleProcessor .
+
+xpath31:sampleResolution a xpath31:RelativeUriResolution ;
+    xpath31:resolvesAgainst xpath31:sampleBase ;
+    xpath31:performedBy xpath31:sampleProcessor .
+
+xpath31:sampleDynamicError a xpath31:DynamicError ;
+    xpath31:raisedFor xpath31:samplePath .

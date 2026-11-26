@@ -1,0 +1,55 @@
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Board IRI https://hiltonroscoe.com/ns/gufo/xpath31# , prefix xpath31.
+# Confirmed on the formalize-everything board before any class.
+#
+# Imports, before any domain axiom.
+# gUFO and markup. markup:alignsWith stays declared in markup.
+# XDM at 0347265648c9e1944aefffd180132b10e2f08540, owner IRI
+# https://hiltonroscoe.com/ns/gufo/xdm# . The classes are declared on
+# the data-model document of that ontology. This spine uses those IRIs.
+# A sequence is that class. A node is that class. The untyped type and
+# the untyped-atomic type stay there.
+# Datatype values at 2d5a1163de507439da746c42cb012625c5a865ce, module
+# https://hiltonroscoe.com/ns/gufo/xsddt#values .
+# A datatype is a gufo:Type. An atomic value is the abstract individual
+# of that module. This spine does not redeclare it.
+# XML Base fails the edition test: the recommendation cites the undated
+# latest version, and the modeled edition is the Second Edition of
+# 28 January 2009. It is not imported. The static base URI aligns with
+# that quality in ontology/alignment.ttl.
+# XPath 1.0 is a different edition. It is not imported. Compatibility
+# mode is a mode in the language module, not a subclass of the 1999 language.
+# Expressions, the static context, and the dynamic context are classes
+# in the language module. They were not classes of the data model.
+# XML, XML 1.1, both Namespaces editions, the function library, and
+# serialization are not imported.
+# No placeholder document class is declared.
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xsddt#values> ;
+    dc:title "gUFO XPath 3.1 spine"@en ;
+    rdfs:comment """
+        Spine of XML Path Language (XPath) 3.1, W3C Recommendation 21 March 2017.
+        gUFO, markup, the XDM owner, and the datatype value module are imported.
+        No domain class is declared in this file. Classes are in ontology/language.ttl.
+        This file does not import XML, Namespaces, XML Base, XPath 1.0,
+        the function library, or serialization.
+        xpath31:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber.
+    """@en .
+
+xpath31:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
