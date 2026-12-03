@@ -1,0 +1,33 @@
+machine TreatAccept
+
+sees TreatValue
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event accept
+  any
+    expr
+    value
+    matches
+  where
+    @g1 phase=pending
+    @g2 matches=TRUE
+    @g3 expr∈TreatExpression
+    @g4 value∈Sequence
+    @g5 matches∈BOOL
+  then
+    @a1 phase ≔ accepted
+  end
+
+end

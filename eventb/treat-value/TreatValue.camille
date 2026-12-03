@@ -1,0 +1,15 @@
+context TreatValue
+
+sets
+  TreatExpression
+  Sequence
+  Phase
+
+constants
+  pending
+  accepted
+
+axioms
+  @phases partition(Phase,{pending},{accepted})
+
+end

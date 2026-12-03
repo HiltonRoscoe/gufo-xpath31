@@ -1,0 +1,34 @@
+machine EvaluationStep
+
+sees XPathEvaluation
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ analyzed
+  end
+
+  event evaluate
+  any
+    expr
+    processor
+    dynamicCtx
+    sequence
+  where
+    @g1 phase=analyzed
+    @g2 expr∈Expression
+    @g3 processor∈Processor
+    @g4 dynamicCtx∈DynamicContext
+    @g5 sequence∈Sequence
+  then
+    @a1 phase ≔ evaluated
+  end
+
+end

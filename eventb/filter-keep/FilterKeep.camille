@@ -1,0 +1,17 @@
+context FilterKeep
+
+sets
+  FilterExpression
+  Index
+  Phase
+
+constants
+  pending
+  keptNumeric
+  keptEbv
+  discarded
+
+axioms
+  @phases partition(Phase,{pending},{keptNumeric},{keptEbv},{discarded})
+
+end

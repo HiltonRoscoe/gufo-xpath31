@@ -1,0 +1,15 @@
+context ContextItemFocus
+
+sets
+  ContextItemExpression
+  Item
+  Phase
+
+constants
+  pending
+  yielded
+
+axioms
+  @phases partition(Phase,{pending},{yielded})
+
+end

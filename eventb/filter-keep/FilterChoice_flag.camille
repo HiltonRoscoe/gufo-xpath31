@@ -1,0 +1,94 @@
+machine FilterChoice_flag
+
+refines FilterChoice
+
+sees FilterKeep
+
+variables
+  phase
+  numericFlag
+  ebvFlag
+  dropFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @numericFlag_ty numericFlag∈BOOL
+  @ebvFlag_ty ebvFlag∈BOOL
+  @dropFlag_ty dropFlag∈BOOL
+  @glue_numericFlag phase=keptNumeric⇔numericFlag=TRUE
+  @glue_ebvFlag phase=keptEbv⇔ebvFlag=TRUE
+  @glue_dropFlag phase=discarded⇔dropFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 numericFlag ≔ FALSE
+    @a3 ebvFlag ≔ FALSE
+    @a4 dropFlag ≔ FALSE
+  end
+
+  event keep_numeric
+  refines keep
+  any
+    expr
+    numeric
+    value
+    position
+  where
+    @g1 phase=pending
+    @g2 expr∈FilterExpression
+    @g3 numeric=TRUE
+    @g4 value=position
+    @g5 numeric∈BOOL
+    @g6 value∈Index
+    @g7 position∈Index
+  then
+    @a1 phase ≔ keptNumeric
+    @a2 numericFlag ≔ TRUE
+    @a3 ebvFlag ≔ FALSE
+    @a4 dropFlag ≔ FALSE
+  end
+
+  event keep_ebv
+  refines keep
+  any
+    expr
+    numeric
+    ebv
+  where
+    @g1 phase=pending
+    @g2 expr∈FilterExpression
+    @g3 numeric=FALSE
+    @g4 ebv=TRUE
+    @g5 numeric∈BOOL
+    @g6 ebv∈BOOL
+  then
+    @a1 phase ≔ keptEbv
+    @a2 numericFlag ≔ FALSE
+    @a3 ebvFlag ≔ TRUE
+    @a4 dropFlag ≔ FALSE
+  end
+
+  event drop_ebv
+  refines keep
+  any
+    expr
+    numeric
+    ebv
+  where
+    @g1 phase=pending
+    @g2 expr∈FilterExpression
+    @g3 numeric=FALSE
+    @g4 ebv=FALSE
+    @g5 numeric∈BOOL
+    @g6 ebv∈BOOL
+  then
+    @a1 phase ≔ discarded
+    @a2 numericFlag ≔ FALSE
+    @a3 ebvFlag ≔ FALSE
+    @a4 dropFlag ≔ TRUE
+  end
+
+end

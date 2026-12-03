@@ -30,4 +30,9 @@ ontology/references.ttl             citation records
 ontology/clauses.ttl                leaf manifest
 ontology/coverage.ttl               one entry per leaf
 cq/foundational-cq.ttl              competency questions
+eventb/                             Camille developments and the coverage registry
 ```
+
+## Event-B
+
+Behavioral transitions are Camille text under `eventb/`. `eventb/behavior-coverage.ttl` records each clause. It imports only the Event-B coverage vocabulary. Markup, XDM, XML Base, and the XSD 1.1 value module stay in their own developments.

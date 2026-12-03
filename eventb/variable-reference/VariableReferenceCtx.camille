@@ -1,0 +1,16 @@
+context VariableReferenceCtx
+
+sets
+  VariableReference
+  VariableBinding
+  Sequence
+  Phase
+
+constants
+  pending
+  boundValue
+
+axioms
+  @phases partition(Phase,{pending},{boundValue})
+
+end

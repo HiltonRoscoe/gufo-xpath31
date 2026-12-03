@@ -1,0 +1,38 @@
+machine InlineFunctionClose_flag
+
+refines InlineFunctionClose
+
+sees InlineFunction
+
+variables
+  phase
+  closedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @closedFlag_ty closedFlag∈BOOL
+  @glue_closedFlag phase=closed⇔closedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 closedFlag ≔ FALSE
+  end
+
+  event closeFn
+  refines closeFn
+  any
+    expr
+    function
+  where
+    @g1 phase=pending
+    @g2 expr∈InlineFunctionExpression
+    @g3 function∈FunctionItem
+  then
+    @a1 phase ≔ closed
+    @a2 closedFlag ≔ TRUE
+  end
+
+end

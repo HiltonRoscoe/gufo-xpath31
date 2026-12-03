@@ -1,0 +1,28 @@
+machine FilterChoice
+
+sees FilterKeep
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event keep
+  any
+    expr
+  where
+    @g1 phase=pending
+    @g2 expr∈FilterExpression
+  then
+    @a1 phase:∈{keptNumeric,keptEbv,discarded}
+  end
+
+end

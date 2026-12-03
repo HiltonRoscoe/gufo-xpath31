@@ -1,0 +1,34 @@
+machine CastEmptyYield
+
+sees CastEmpty
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event castEmpty
+  any
+    expr
+    empty
+    optional
+  where
+    @g1 phase=pending
+    @g2 empty=TRUE
+    @g3 optional=TRUE
+    @g4 expr∈CastExpression
+    @g5 empty∈BOOL
+    @g6 optional∈BOOL
+  then
+    @a1 phase ≔ emptyCast
+  end
+
+end

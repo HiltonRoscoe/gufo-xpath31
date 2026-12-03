@@ -1,0 +1,15 @@
+context InlineFunction
+
+sets
+  InlineFunctionExpression
+  FunctionItem
+  Phase
+
+constants
+  pending
+  closed
+
+axioms
+  @phases partition(Phase,{pending},{closed})
+
+end

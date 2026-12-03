@@ -1,0 +1,59 @@
+machine NodeIdentityChoice_flag
+
+refines NodeIdentityChoice
+
+sees NodeIdentity
+
+variables
+  phase
+  sameFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @sameFlag_ty sameFlag∈BOOL
+  @glue_sameFlag phase=same⇔sameFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 sameFlag ≔ FALSE
+  end
+
+  event is_same
+  refines compare
+  any
+    expr
+    leftNode
+    rightNode
+    emptyOperand
+  where
+    @g1 phase=pending
+    @g2 expr∈NodeComparison
+    @g3 emptyOperand=FALSE
+    @g4 leftNode=rightNode
+    @g5 leftNode∈Node
+    @g6 rightNode∈Node
+    @g7 emptyOperand∈BOOL
+  then
+    @a1 phase ≔ same
+    @a2 sameFlag ≔ TRUE
+  end
+
+  event is_empty
+  refines compare
+  any
+    expr
+    emptyOperand
+  where
+    @g1 phase=pending
+    @g2 expr∈NodeComparison
+    @g3 emptyOperand=TRUE
+    @g4 emptyOperand∈BOOL
+  then
+    @a1 phase ≔ emptyResult
+    @a2 sameFlag ≔ FALSE
+  end
+
+end

@@ -1,0 +1,33 @@
+machine LetReturnStep
+
+sees LetReturn
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event returnExpr
+  any
+    expr
+    binding
+    bound
+  where
+    @g1 phase=pending
+    @g2 bound=TRUE
+    @g3 expr∈LetExpression
+    @g4 binding∈VariableBinding
+    @g5 bound∈BOOL
+  then
+    @a1 phase ≔ returned
+  end
+
+end

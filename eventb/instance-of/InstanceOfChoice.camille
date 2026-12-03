@@ -1,0 +1,28 @@
+machine InstanceOfChoice
+
+sees InstanceOf
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event judge
+  any
+    expr
+  where
+    @g1 phase=pending
+    @g2 expr∈InstanceOfExpression
+  then
+    @a1 phase:∈{holds,fails}
+  end
+
+end

@@ -1,0 +1,41 @@
+machine ContextItemYield_flag
+
+refines ContextItemYield
+
+sees ContextItemFocus
+
+variables
+  phase
+  yieldedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @yieldedFlag_ty yieldedFlag∈BOOL
+  @glue_yieldedFlag phase=yielded⇔yieldedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 yieldedFlag ≔ FALSE
+  end
+
+  event yieldItem
+  refines yieldItem
+  any
+    expr
+    item
+    present
+  where
+    @g1 phase=pending
+    @g2 present=TRUE
+    @g3 expr∈ContextItemExpression
+    @g4 item∈Item
+    @g5 present∈BOOL
+  then
+    @a1 phase ≔ yielded
+    @a2 yieldedFlag ≔ TRUE
+  end
+
+end

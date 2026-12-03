@@ -1,0 +1,15 @@
+context LetBind
+
+sets
+  VariableBinding
+  Sequence
+  Phase
+
+constants
+  pending
+  bound
+
+axioms
+  @phases partition(Phase,{pending},{bound})
+
+end

@@ -1,0 +1,31 @@
+machine EnclosedOmit
+
+sees EnclosedDefault
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event defaultEmpty
+  any
+    expr
+    content
+  where
+    @g1 phase=pending
+    @g2 content=FALSE
+    @g3 expr∈EnclosedExpression
+    @g4 content∈BOOL
+  then
+    @a1 phase ≔ defaulted
+  end
+
+end
