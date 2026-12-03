@@ -1,0 +1,33 @@
+machine NamedFunctionRefer
+
+sees NamedFunction
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event refer
+  any
+    reference
+    function
+    known
+  where
+    @g1 phase=pending
+    @g2 known=TRUE
+    @g3 reference∈NamedFunctionReference
+    @g4 function∈FunctionItem
+    @g5 known∈BOOL
+  then
+    @a1 phase ≔ referred
+  end
+
+end

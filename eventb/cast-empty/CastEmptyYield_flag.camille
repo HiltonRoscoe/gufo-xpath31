@@ -1,0 +1,42 @@
+machine CastEmptyYield_flag
+
+refines CastEmptyYield
+
+sees CastEmpty
+
+variables
+  phase
+  emptyCastFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @emptyCastFlag_ty emptyCastFlag∈BOOL
+  @glue_emptyCastFlag phase=emptyCast⇔emptyCastFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 emptyCastFlag ≔ FALSE
+  end
+
+  event castEmpty
+  refines castEmpty
+  any
+    expr
+    empty
+    optional
+  where
+    @g1 phase=pending
+    @g2 empty=TRUE
+    @g3 optional=TRUE
+    @g4 expr∈CastExpression
+    @g5 empty∈BOOL
+    @g6 optional∈BOOL
+  then
+    @a1 phase ≔ emptyCast
+    @a2 emptyCastFlag ≔ TRUE
+  end
+
+end

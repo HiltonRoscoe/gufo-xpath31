@@ -1,0 +1,41 @@
+machine LetReturnStep_flag
+
+refines LetReturnStep
+
+sees LetReturn
+
+variables
+  phase
+  returnedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @returnedFlag_ty returnedFlag∈BOOL
+  @glue_returnedFlag phase=returned⇔returnedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 returnedFlag ≔ FALSE
+  end
+
+  event returnExpr
+  refines returnExpr
+  any
+    expr
+    binding
+    bound
+  where
+    @g1 phase=pending
+    @g2 bound=TRUE
+    @g3 expr∈LetExpression
+    @g4 binding∈VariableBinding
+    @g5 bound∈BOOL
+  then
+    @a1 phase ≔ returned
+    @a2 returnedFlag ≔ TRUE
+  end
+
+end

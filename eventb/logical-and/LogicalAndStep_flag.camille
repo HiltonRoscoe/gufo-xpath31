@@ -1,0 +1,60 @@
+machine LogicalAndStep_flag
+
+refines LogicalAndStep
+
+sees LogicalAnd
+
+variables
+  phase
+  andFalseFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @andFalseFlag_ty andFalseFlag∈BOOL
+  @glue_andFalseFlag phase=andFalse⇔andFalseFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 andFalseFlag ≔ FALSE
+  end
+
+  event and_false
+  refines andStep
+  any
+    expr
+    compat
+    left
+  where
+    @g1 phase=pending
+    @g2 compat=TRUE
+    @g3 expr∈LogicalExpression
+    @g4 compat∈BOOL
+    @g5 left=FALSE
+    @g6 left∈BOOL
+  then
+    @a1 phase ≔ andFalse
+    @a2 andFalseFlag ≔ TRUE
+  end
+
+  event and_right
+  refines andStep
+  any
+    expr
+    compat
+    left
+  where
+    @g1 phase=pending
+    @g2 compat=TRUE
+    @g3 expr∈LogicalExpression
+    @g4 compat∈BOOL
+    @g5 left=TRUE
+    @g6 left∈BOOL
+  then
+    @a1 phase ≔ andRight
+    @a2 andFalseFlag ≔ FALSE
+  end
+
+end

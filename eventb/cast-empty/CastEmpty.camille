@@ -1,0 +1,14 @@
+context CastEmpty
+
+sets
+  CastExpression
+  Phase
+
+constants
+  pending
+  emptyCast
+
+axioms
+  @phases partition(Phase,{pending},{emptyCast})
+
+end

@@ -1,0 +1,17 @@
+context PredicateKeep
+
+sets
+  Predicate
+  Index
+  Phase
+
+constants
+  pending
+  keptNumeric
+  keptEbv
+  discarded
+
+axioms
+  @phases partition(Phase,{pending},{keptNumeric},{keptEbv},{discarded})
+
+end

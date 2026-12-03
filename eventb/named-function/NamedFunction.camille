@@ -1,0 +1,15 @@
+context NamedFunction
+
+sets
+  NamedFunctionReference
+  FunctionItem
+  Phase
+
+constants
+  pending
+  referred
+
+axioms
+  @phases partition(Phase,{pending},{referred})
+
+end

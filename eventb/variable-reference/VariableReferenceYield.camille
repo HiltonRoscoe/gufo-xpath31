@@ -1,0 +1,35 @@
+machine VariableReferenceYield
+
+sees VariableReferenceCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event lookup
+  any
+    reference
+    binding
+    sequence
+    inScope
+  where
+    @g1 phase=pending
+    @g2 inScope=TRUE
+    @g3 reference∈VariableReference
+    @g4 binding∈VariableBinding
+    @g5 sequence∈Sequence
+    @g6 inScope∈BOOL
+  then
+    @a1 phase ≔ boundValue
+  end
+
+end

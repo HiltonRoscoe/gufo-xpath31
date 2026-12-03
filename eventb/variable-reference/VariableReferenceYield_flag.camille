@@ -1,0 +1,43 @@
+machine VariableReferenceYield_flag
+
+refines VariableReferenceYield
+
+sees VariableReferenceCtx
+
+variables
+  phase
+  valueFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @valueFlag_ty valueFlag∈BOOL
+  @glue_valueFlag phase=boundValue⇔valueFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 valueFlag ≔ FALSE
+  end
+
+  event lookup
+  refines lookup
+  any
+    reference
+    binding
+    sequence
+    inScope
+  where
+    @g1 phase=pending
+    @g2 inScope=TRUE
+    @g3 reference∈VariableReference
+    @g4 binding∈VariableBinding
+    @g5 sequence∈Sequence
+    @g6 inScope∈BOOL
+  then
+    @a1 phase ≔ boundValue
+    @a2 valueFlag ≔ TRUE
+  end
+
+end

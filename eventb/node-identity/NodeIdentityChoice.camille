@@ -1,0 +1,28 @@
+machine NodeIdentityChoice
+
+sees NodeIdentity
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event compare
+  any
+    expr
+  where
+    @g1 phase=pending
+    @g2 expr∈NodeComparison
+  then
+    @a1 phase:∈{same,emptyResult}
+  end
+
+end

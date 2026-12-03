@@ -1,0 +1,33 @@
+machine DynamicCallInvoke
+
+sees DynamicCall
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event callFn
+  any
+    expr
+    function
+    single
+  where
+    @g1 phase=pending
+    @g2 single=TRUE
+    @g3 expr∈DynamicFunctionCall
+    @g4 function∈FunctionItem
+    @g5 single∈BOOL
+  then
+    @a1 phase ≔ called
+  end
+
+end

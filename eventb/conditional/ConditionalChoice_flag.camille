@@ -1,0 +1,54 @@
+machine ConditionalChoice_flag
+
+refines ConditionalChoice
+
+sees Conditional
+
+variables
+  phase
+  thenFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @thenFlag_ty thenFlag∈BOOL
+  @glue_thenFlag phase=thenTaken⇔thenFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 thenFlag ≔ FALSE
+  end
+
+  event choose_then
+  refines choose
+  any
+    expr
+    ebv
+  where
+    @g1 phase=pending
+    @g2 expr∈ConditionalExpression
+    @g3 ebv=TRUE
+    @g4 ebv∈BOOL
+  then
+    @a1 phase ≔ thenTaken
+    @a2 thenFlag ≔ TRUE
+  end
+
+  event choose_else
+  refines choose
+  any
+    expr
+    ebv
+  where
+    @g1 phase=pending
+    @g2 expr∈ConditionalExpression
+    @g3 ebv=FALSE
+    @g4 ebv∈BOOL
+  then
+    @a1 phase ≔ elseTaken
+    @a2 thenFlag ≔ FALSE
+  end
+
+end
