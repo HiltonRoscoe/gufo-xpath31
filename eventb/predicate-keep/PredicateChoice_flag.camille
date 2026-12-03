@@ -40,10 +40,10 @@ events
     @g1 phase=pending
     @g2 expr∈Predicate
     @g3 numeric=TRUE
-    @g4 value=position
-    @g5 numeric∈BOOL
-    @g6 value∈Index
-    @g7 position∈Index
+    @g4 numeric∈BOOL
+    @g5 value∈Index
+    @g6 position∈Index
+    @g7 value=position
   then
     @a1 phase ≔ keptNumeric
     @a2 numericFlag ≔ TRUE

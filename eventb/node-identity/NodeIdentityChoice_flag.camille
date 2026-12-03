@@ -32,9 +32,9 @@ events
     @g1 phase=pending
     @g2 expr∈NodeComparison
     @g3 emptyOperand=FALSE
-    @g4 leftNode=rightNode
-    @g5 leftNode∈Node
-    @g6 rightNode∈Node
+    @g4 leftNode∈Node
+    @g5 rightNode∈Node
+    @g6 leftNode=rightNode
     @g7 emptyOperand∈BOOL
   then
     @a1 phase ≔ same
