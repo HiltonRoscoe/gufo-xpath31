@@ -1,0 +1,60 @@
+machine LogicalOrStep_flag
+
+refines LogicalOrStep
+
+sees LogicalOr
+
+variables
+  phase
+  orTrueFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @orTrueFlag_ty orTrueFlag∈BOOL
+  @glue_orTrueFlag phase=orTrue⇔orTrueFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 orTrueFlag ≔ FALSE
+  end
+
+  event or_true
+  refines orStep
+  any
+    expr
+    compat
+    left
+  where
+    @g1 phase=pending
+    @g2 compat=TRUE
+    @g3 expr∈LogicalExpression
+    @g4 compat∈BOOL
+    @g5 left=TRUE
+    @g6 left∈BOOL
+  then
+    @a1 phase ≔ orTrue
+    @a2 orTrueFlag ≔ TRUE
+  end
+
+  event or_right
+  refines orStep
+  any
+    expr
+    compat
+    left
+  where
+    @g1 phase=pending
+    @g2 compat=TRUE
+    @g3 expr∈LogicalExpression
+    @g4 compat∈BOOL
+    @g5 left=FALSE
+    @g6 left∈BOOL
+  then
+    @a1 phase ≔ orRight
+    @a2 orTrueFlag ≔ FALSE
+  end
+
+end

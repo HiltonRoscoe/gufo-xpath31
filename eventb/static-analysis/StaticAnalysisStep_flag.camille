@@ -1,0 +1,75 @@
+machine StaticAnalysisStep_flag
+
+refines StaticAnalysisStep
+
+sees XPathStatic
+
+variables
+  phase
+  failedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @failedFlag_ty failedFlag∈BOOL
+  @glue_failedFlag phase=staticFailed⇔failedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ idle
+    @a2 failedFlag ≔ FALSE
+  end
+
+  event analyze_ok
+  refines analyze
+  any
+    expr
+    processor
+    staticCtx
+  where
+    @g1 phase=idle
+    @g2 expr∈Expression
+    @g3 processor∈Processor
+    @g4 staticCtx∈StaticContext
+  then
+    @a1 phase ≔ analyzed
+    @a2 failedFlag ≔ FALSE
+  end
+
+  event analyze_fail
+  refines analyze
+  any
+    expr
+    processor
+    staticCtx
+  where
+    @g1 phase=idle
+    @g2 expr∈Expression
+    @g3 processor∈Processor
+    @g4 staticCtx∈StaticContext
+  then
+    @a1 phase ≔ staticFailed
+    @a2 failedFlag ≔ TRUE
+  end
+
+  event analyze_type
+  refines analyze
+  any
+    expr
+    processor
+    staticCtx
+    feature
+  where
+    @g1 phase=idle
+    @g2 expr∈Expression
+    @g3 processor∈Processor
+    @g4 staticCtx∈StaticContext
+    @g5 feature=TRUE
+    @g6 feature∈BOOL
+  then
+    @a1 phase ≔ staticFailed
+    @a2 failedFlag ≔ TRUE
+  end
+
+end

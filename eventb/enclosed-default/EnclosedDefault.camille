@@ -1,0 +1,14 @@
+context EnclosedDefault
+
+sets
+  EnclosedExpression
+  Phase
+
+constants
+  pending
+  defaulted
+
+axioms
+  @phases partition(Phase,{pending},{defaulted})
+
+end

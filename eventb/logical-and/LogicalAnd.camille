@@ -1,0 +1,15 @@
+context LogicalAnd
+
+sets
+  LogicalExpression
+  Phase
+
+constants
+  pending
+  andFalse
+  andRight
+
+axioms
+  @phases partition(Phase,{pending},{andFalse},{andRight})
+
+end

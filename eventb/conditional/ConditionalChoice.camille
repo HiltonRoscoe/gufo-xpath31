@@ -1,0 +1,28 @@
+machine ConditionalChoice
+
+sees Conditional
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event choose
+  any
+    expr
+  where
+    @g1 phase=pending
+    @g2 expr∈ConditionalExpression
+  then
+    @a1 phase:∈{thenTaken,elseTaken}
+  end
+
+end

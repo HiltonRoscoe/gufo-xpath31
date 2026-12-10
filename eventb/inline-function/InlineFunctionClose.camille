@@ -1,0 +1,30 @@
+machine InlineFunctionClose
+
+sees InlineFunction
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event closeFn
+  any
+    expr
+    function
+  where
+    @g1 phase=pending
+    @g2 expr∈InlineFunctionExpression
+    @g3 function∈FunctionItem
+  then
+    @a1 phase ≔ closed
+  end
+
+end

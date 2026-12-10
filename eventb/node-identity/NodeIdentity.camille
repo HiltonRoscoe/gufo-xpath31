@@ -1,0 +1,16 @@
+context NodeIdentity
+
+sets
+  NodeComparison
+  Node
+  Phase
+
+constants
+  pending
+  same
+  emptyResult
+
+axioms
+  @phases partition(Phase,{pending},{same},{emptyResult})
+
+end

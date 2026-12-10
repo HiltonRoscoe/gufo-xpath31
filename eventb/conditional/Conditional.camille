@@ -1,0 +1,15 @@
+context Conditional
+
+sets
+  ConditionalExpression
+  Phase
+
+constants
+  pending
+  thenTaken
+  elseTaken
+
+axioms
+  @phases partition(Phase,{pending},{thenTaken},{elseTaken})
+
+end

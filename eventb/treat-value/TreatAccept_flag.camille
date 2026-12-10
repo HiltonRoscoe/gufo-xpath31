@@ -1,0 +1,41 @@
+machine TreatAccept_flag
+
+refines TreatAccept
+
+sees TreatValue
+
+variables
+  phase
+  acceptedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @acceptedFlag_ty acceptedFlag∈BOOL
+  @glue_acceptedFlag phase=accepted⇔acceptedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 acceptedFlag ≔ FALSE
+  end
+
+  event accept
+  refines accept
+  any
+    expr
+    value
+    matches
+  where
+    @g1 phase=pending
+    @g2 matches=TRUE
+    @g3 expr∈TreatExpression
+    @g4 value∈Sequence
+    @g5 matches∈BOOL
+  then
+    @a1 phase ≔ accepted
+    @a2 acceptedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,15 @@
+context LetReturn
+
+sets
+  LetExpression
+  VariableBinding
+  Phase
+
+constants
+  pending
+  returned
+
+axioms
+  @phases partition(Phase,{pending},{returned})
+
+end

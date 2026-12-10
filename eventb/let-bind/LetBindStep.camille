@@ -1,0 +1,30 @@
+machine LetBindStep
+
+sees LetBind
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event bind
+  any
+    binding
+    sequence
+  where
+    @g1 phase=pending
+    @g2 binding∈VariableBinding
+    @g3 sequence∈Sequence
+  then
+    @a1 phase ≔ bound
+  end
+
+end

@@ -1,0 +1,17 @@
+context XPathEvaluation
+
+sets
+  Expression
+  Processor
+  DynamicContext
+  Sequence
+  Phase
+
+constants
+  analyzed
+  evaluated
+
+axioms
+  @phases partition(Phase,{analyzed},{evaluated})
+
+end

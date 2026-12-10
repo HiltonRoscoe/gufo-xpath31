@@ -1,0 +1,33 @@
+machine ContextItemYield
+
+sees ContextItemFocus
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event yieldItem
+  any
+    expr
+    item
+    present
+  where
+    @g1 phase=pending
+    @g2 present=TRUE
+    @g3 expr∈ContextItemExpression
+    @g4 item∈Item
+    @g5 present∈BOOL
+  then
+    @a1 phase ≔ yielded
+  end
+
+end

@@ -1,0 +1,15 @@
+context LogicalOr
+
+sets
+  LogicalExpression
+  Phase
+
+constants
+  pending
+  orTrue
+  orRight
+
+axioms
+  @phases partition(Phase,{pending},{orTrue},{orRight})
+
+end

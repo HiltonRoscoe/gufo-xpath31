@@ -1,0 +1,15 @@
+context InstanceOf
+
+sets
+  InstanceOfExpression
+  Phase
+
+constants
+  pending
+  holds
+  fails
+
+axioms
+  @phases partition(Phase,{pending},{holds},{fails})
+
+end

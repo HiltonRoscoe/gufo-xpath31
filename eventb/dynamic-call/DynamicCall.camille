@@ -1,0 +1,15 @@
+context DynamicCall
+
+sets
+  DynamicFunctionCall
+  FunctionItem
+  Phase
+
+constants
+  pending
+  called
+
+axioms
+  @phases partition(Phase,{pending},{called})
+
+end
